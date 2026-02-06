@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html><!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<title>አቢ 23ኛ ልደት 🎂</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+    color: #4b1d3f;
+    /* Background gradient */
+    background: linear-gradient(120deg, #ffe6eb, #ffb6c1);
+    height: 100vh;
+    position: relative;
+  }
+
+  h1 {
+    margin-top: 30px;
+    font-size: 36px;
+  }
+
+  p {
+    font-size: 20px;
+    margin-top: 15px;
+  }
+
+  /* Slideshow */
+  #slideshow {
+    position: relative;
+    width: 400px;
+    height: 300px;
+    margin: 30px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+
+  .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+
+  .slide.active { opacity: 1; }
+
+  /* Birthday Cake */
+  #cake {
+    width: 250px;
+    margin: 20px auto;
+    position: relative;
+    z-index: 1; /* ኬክ በፎቶ ላይ ይቀርባል */
+  }
+
+  #cake img {
+    width: 100%;
+    border-radius: 15px;
+    transform: scale(0.8);
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: scale(0.8); }
+    50% { transform: scale(1); }
+  }
+
+  /* Hearts Animation */
+  .heart {
+    position: fixed;
+    color: #ff4d6d;
+    font-size: 25px;
+    animation: float 4s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-600px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>እንኳን ተወለድ አቢ 🎉</h1>
+<p>23 አመት ሆነህ እግዚአብሔር እረጅም እድሜ ከጤና ጋር ይስጥህ ❤️</p>
+
+<!-- Slideshow ፎቶ -->
+<div id="slideshow">
+  <img src="photo1.jpg" class="slide">
+  <img src="photo2.jpg" class="slide">
+  <img src="photo3.jpg" class="slide">
+</div>
+
+<!-- Birthday Cake -->
+<div id="cake">
+  <img src="birthday_cake.png" alt="Birthday Cake">
+</div>
+
+<!-- Background Music -->
+<audio id="music" src="cool_music.mp3" autoplay loop></audio>
+
+<script>
+  // Slideshow
+  const slides = document.querySelectorAll(".slide");
+  let current = 0;
+
+  function nextSlide() {
+    slides[current].classList.remove("active");
+    current = (current + 1) % slides.length;
+    slides[current].classList.add("active");
+  }
+
+  slides[current].classList.add("active");
+  setInterval(nextSlide, 3000);
+
+  // Hearts Animation
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }, 400);
+</script>
+
+</body>
+</html>
